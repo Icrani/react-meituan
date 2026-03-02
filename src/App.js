@@ -4,8 +4,11 @@ import Cart from './components/Cart'
 import FoodsCategory from './components/FoodsCategory'
 
 import './App.scss'
+import {useDispatch, useSelector} from "react-redux";
+import {axiosFoodsList} from "./store/modules/takeaway";
+import {useEffect} from "react";
 
-const foodsList = [
+/*const foodsList = [
   {
     "tag": "318569657",
     "name": "一人套餐",
@@ -60,9 +63,20 @@ const foodsList = [
       }
     ]
   }
-]
+]*/
 
 const App = () => {
+  //触发actions
+  const dispatch =useDispatch()
+  useEffect(() => {
+    dispatch(axiosFoodsList())
+  }, [dispatch]);
+
+  //获取foodsList渲染列表
+  //useSelector
+  const {foodsList} = useSelector(state => state.foods)
+
+
 
   return (
     <div className="home">
